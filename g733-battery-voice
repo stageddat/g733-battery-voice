@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Speak the Logitech G733 battery level when its multi-function button is pressed."""
+import argparse
+import glob
+import os
+import select
+import subprocess
+import time
+
+try:  # Solaar's battery curve, if Solaar is installed
+    from logitech_receiver.hidpp20 import estimate_battery_level_percentage
+except Exception:  # rough linear estimate
+    def estimate_battery_level_percentage(mv):
+        return max(0, min(100, round((mv - 3500) / (4186 - 3500) * 100)))
+
+DEVICE_IDS = ("0000046D:00000B1F", "0000046D:00000AB5", "0000046D:00000AFE")
+# HID++ 2.0 feature ids
+GKEY = 0x8010
+ADC = 0x1F20              # battery voltage
+LED = 0x8070
+GKEY_BUTTON = 0x01        # multi-function button (0x02 = power button)
+REFRESH_EVERY = 20        # seconds; settings are lost when the headset reconnects
+SWID = 0x0A               # tags our feature lookups, so other programs' replies are ignored
+VOICE_DIR = os.path.expanduser("~/.local/share/g733-voice")  # 0.wav..100.wav, charging.wav
+
+
+def find_hidraw():
+    for path in glob.glob("/sys/class/hidraw/hidraw*/device/uevent"):
+        with open(path) as f:
+            uevent = f.read().upper()
+        if any(i in uevent for i in DEVICE_IDS):
+            return "/dev/" + path.split("/")[4]
+    return None
+
+
+def request(fd, index, fn_swid, *params):
+    os.write(fd, bytes([0x11, 0xFF, index, fn_swid, *params]).ljust(20, b"\0"))
+
+
+def feature_index(fd, feature):
+    """Ask the headset where a feature lives (0 = not supported, None = no answer)."""
+    request(fd, 0x00, SWID, feature >> 8, feature & 0xFF)
+    deadline = time.monotonic() + 1
+    while (left := deadline - time.monotonic()) > 0:
+        if select.select([fd], [], [], left)[0]:
+            d = os.read(fd, 64)
+            if len(d) > 4 and d[0] == 0x11 and d[2] == 0x00 and d[3] == SWID:
+                return d[4]
+    return None
+
+
+def say(pct, charging, args):
+    clips = [os.path.join(args.voice_dir, f"{pct}.wav")]
+    if charging:
+        clips.append(os.path.join(args.voice_dir, "charging.wav"))
+    if all(map(os.path.exists, clips)):
+        for clip in clips:
+            subprocess.run(["pw-play", clip])
+        return
+    text = args.text.replace("{pct}", str(pct))
+    if charging:
+        text += ", " + args.charging_text
+    subprocess.run(["spd-say", "-l", args.lang, "-w", text])
+
+
+def run(fd, args):
+    gkey, adc = feature_index(fd, GKEY), feature_index(fd, ADC)
+    led = feature_index(fd, LED) if args.lights_off else 0
+    if not gkey or not adc or led is None:  # headset is off: try again later
+        time.sleep(5)
+        return
+    last_refresh = float("-inf")
+    pressed = waiting = False
+    while True:
+        if time.monotonic() - last_refresh > REFRESH_EVERY:
+            request(fd, gkey, 0x21, 0x01)  # report the button to us
+            if led:
+                for zone in (0, 1):
+                    request(fd, led, 0x31, zone, 0x00)  # effect 0 = disabled
+            last_refresh = time.monotonic()
+        if not select.select([fd], [], [], 5)[0]:
+            continue
+        d = os.read(fd, 64)
+        if len(d) < 7 or d[0] != 0x11 or d[3] != 0x00:
+            continue
+        if d[2] == gkey:
+            down = bool(d[4] & GKEY_BUTTON)
+            if down and not pressed:
+                request(fd, adc, 0x00)  # software id 0: Solaar's tray icon refreshes too
+                waiting = True
+            pressed = down
+        elif d[2] == adc and waiting:
+            waiting = False
+            if d[6] & 0x01:
+                mv = (d[4] << 8) | d[5]
+                say(estimate_battery_level_percentage(mv), bool(d[6] & 0x02), args)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--voice-dir", default=VOICE_DIR, help="folder with 0.wav..100.wav and charging.wav")
+    p.add_argument("--text", default="Battery at {pct} percent", help="spoken when a clip is missing")
+    p.add_argument("--charging-text", default="charging")
+    p.add_argument("--lang", default="en", help="spd-say language for --text")
+    p.add_argument("--lights-off", action="store_true", help="also keep the headset lights off")
+    args = p.parse_args()
+    while True:
+        dev = find_hidraw()
+        if not dev:
+            time.sleep(5)
+            continue
+        try:
+            fd = os.open(dev, os.O_RDWR)
+        except OSError as e:
+            print(f"cannot open {dev}: {e}", flush=True)
+            time.sleep(5)
+            continue
+        try:
+            run(fd, args)
+        except OSError:  # dongle unplugged
+            time.sleep(3)
+        finally:
+            os.close(fd)
+
+
+if __name__ == "__main__":
+    main()

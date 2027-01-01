@@ -1,0 +1,2 @@
+# Let the logged-in user talk to the G733 dongle
+KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0b1f|0ab5|0afe", TAG+="uaccess"

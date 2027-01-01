@@ -1,0 +1,203 @@
+Battery at zero percent.
+
+Battery at one percent.
+
+Battery at two percent.
+
+Battery at three percent.
+
+Battery at four percent.
+
+Battery at five percent.
+
+Battery at six percent.
+
+Battery at seven percent.
+
+Battery at eight percent.
+
+Battery at nine percent.
+
+Battery at ten percent.
+
+Battery at eleven percent.
+
+Battery at twelve percent.
+
+Battery at thirteen percent.
+
+Battery at fourteen percent.
+
+Battery at fifteen percent.
+
+Battery at sixteen percent.
+
+Battery at seventeen percent.
+
+Battery at eighteen percent.
+
+Battery at nineteen percent.
+
+Battery at twenty percent.
+
+Battery at twenty-one percent.
+
+Battery at twenty-two percent.
+
+Battery at twenty-three percent.
+
+Battery at twenty-four percent.
+
+Battery at twenty-five percent.
+
+Battery at twenty-six percent.
+
+Battery at twenty-seven percent.
+
+Battery at twenty-eight percent.
+
+Battery at twenty-nine percent.
+
+Battery at thirty percent.
+
+Battery at thirty-one percent.
+
+Battery at thirty-two percent.
+
+Battery at thirty-three percent.
+
+Battery at thirty-four percent.
+
+Battery at thirty-five percent.
+
+Battery at thirty-six percent.
+
+Battery at thirty-seven percent.
+
+Battery at thirty-eight percent.
+
+Battery at thirty-nine percent.
+
+Battery at forty percent.
+
+Battery at forty-one percent.
+
+Battery at forty-two percent.
+
+Battery at forty-three percent.
+
+Battery at forty-four percent.
+
+Battery at forty-five percent.
+
+Battery at forty-six percent.
+
+Battery at forty-seven percent.
+
+Battery at forty-eight percent.
+
+Battery at forty-nine percent.
+
+Battery at fifty percent.
+
+Battery at fifty-one percent.
+
+Battery at fifty-two percent.
+
+Battery at fifty-three percent.
+
+Battery at fifty-four percent.
+
+Battery at fifty-five percent.
+
+Battery at fifty-six percent.
+
+Battery at fifty-seven percent.
+
+Battery at fifty-eight percent.
+
+Battery at fifty-nine percent.
+
+Battery at sixty percent.
+
+Battery at sixty-one percent.
+
+Battery at sixty-two percent.
+
+Battery at sixty-three percent.
+
+Battery at sixty-four percent.
+
+Battery at sixty-five percent.
+
+Battery at sixty-six percent.
+
+Battery at sixty-seven percent.
+
+Battery at sixty-eight percent.
+
+Battery at sixty-nine percent.
+
+Battery at seventy percent.
+
+Battery at seventy-one percent.
+
+Battery at seventy-two percent.
+
+Battery at seventy-three percent.
+
+Battery at seventy-four percent.
+
+Battery at seventy-five percent.
+
+Battery at seventy-six percent.
+
+Battery at seventy-seven percent.
+
+Battery at seventy-eight percent.
+
+Battery at seventy-nine percent.
+
+Battery at eighty percent.
+
+Battery at eighty-one percent.
+
+Battery at eighty-two percent.
+
+Battery at eighty-three percent.
+
+Battery at eighty-four percent.
+
+Battery at eighty-five percent.
+
+Battery at eighty-six percent.
+
+Battery at eighty-seven percent.
+
+Battery at eighty-eight percent.
+
+Battery at eighty-nine percent.
+
+Battery at ninety percent.
+
+Battery at ninety-one percent.
+
+Battery at ninety-two percent.
+
+Battery at ninety-three percent.
+
+Battery at ninety-four percent.
+
+Battery at ninety-five percent.
+
+Battery at ninety-six percent.
+
+Battery at ninety-seven percent.
+
+Battery at ninety-eight percent.
+
+Battery at ninety-nine percent.
+
+Battery at one hundred percent.
+
+Charging.

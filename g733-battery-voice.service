@@ -1,0 +1,10 @@
+[Unit]
+Description=Speak the G733 battery level on button press
+
+[Service]
+ExecStart=%h/.local/bin/g733-battery-voice
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
