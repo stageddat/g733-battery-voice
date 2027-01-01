@@ -32,9 +32,20 @@ systemctl --user enable --now g733-battery-voice
 
 Press the button and it should speak. If it doesn't, check `journalctl --user -u g733-battery-voice`.
 
-## Use a better voice
+## Spanish voice (made with elevenlabs.io)
 
-The default voice is robotic. There are only 102 possible phrases, so you can record them once with any text-to-speech service or your own voice:
+The default voice is robotic. For a natural Spanish one, copy the included clips:
+
+```sh
+mkdir -p ~/.local/share/g733-voice
+cp voices/es-sara/*.wav ~/.local/share/g733-voice/
+```
+
+They were generated with [elevenlabs.io](https://elevenlabs.io) and are for non-commercial use only.
+
+## Make your own voice
+
+There are only 102 possible phrases, so you can record them once with any text-to-speech service or your own voice:
 
 1. Generate audio from [`phrases/en.txt`](phrases/en.txt) or [`phrases/es.txt`](phrases/es.txt), in one or several files. For another language, keep the same order: 0 to 100, then "Charging."
 2. Cut it into clips, passing the files in order:
@@ -44,8 +55,6 @@ The default voice is robotic. There are only 102 possible phrases, so you can re
    ```
 
 It saves them in `~/.local/share/g733-voice/`, and the button uses them right away. It only checks the number of phrases, so listen to a few to make sure they match.
-
-No clips are included, because the license depends on the voice you use.
 
 ## Options
 
@@ -67,4 +76,4 @@ Not affiliated with Logitech.
 
 ## License
 
-MIT
+The code is MIT. The clips in `voices/es-sara` are not: they were made with [elevenlabs.io](https://elevenlabs.io) and are for non-commercial use only, with attribution.
